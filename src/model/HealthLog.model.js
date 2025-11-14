@@ -42,6 +42,6 @@ const HealthLogSchema = new mongoose.Schema({
     },
 },{timestamps:true});
 
-const HealthLog = mongoose.models.HealthLog || mongoose.model("HealthLog", HealthLogSchema);
+const HealthLogModel = mongoose.models.HealthLog || mongoose.model("HealthLog", HealthLogSchema);
 
-export default HealthLog;
+export default HealthLogModel;

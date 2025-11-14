@@ -28,6 +28,17 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    relativeContact: {
+        type: String,
+    },
+    verifyCode: {
+        type: String,
+        required: [true, 'Verify Code is required'],
+    },
+    verifyCodeExpiry: {
+        type: Date,
+        required: [true, 'Verify Code Expiry is required'],
+    },
     isVerified: {
         type: Boolean,
         default: false,
@@ -47,6 +58,6 @@ UserSchema.virtual('isSenior').get(function () {
   return this.age >= 60;
 });
 
-const User = (mongoose.models.User) || (mongoose.model("User", UserSchema));
+const UserModel = (mongoose.models.User) || (mongoose.model("User", UserSchema));
 
-export default User;
+export default UserModel;
