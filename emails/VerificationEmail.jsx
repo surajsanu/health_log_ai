@@ -1,4 +1,4 @@
-
+//TODO: Improve this
 import {
   Html,
   Head,
@@ -11,7 +11,7 @@ import {
   Button,
 } from '@react-email/components';
 
-export default function VerificationEmail({ name,verifyCode: otp }) {
+export default function VerificationEmail({ name,verifyCode }) {
   return (
     <Html lang="en" dir="ltr">
       <Head>
@@ -27,10 +27,10 @@ export default function VerificationEmail({ name,verifyCode: otp }) {
           fontStyle="normal"
         />
       </Head>
-      <Preview>Here&apos;s your verification code: {otp}</Preview>
+      <Preview>Here&apos;s your verification code: {verifyCode}</Preview>
       <Section>
         <Row>
-          <Heading as="h2" style={{ textTransform: 'capitalize' }} >Hello {name},</Heading>
+          <Heading as="h2" style={{ textTransform: 'capitalize' }} >Hello {name}</Heading>
         </Row>
         <Row>
           <Text>
@@ -39,7 +39,7 @@ export default function VerificationEmail({ name,verifyCode: otp }) {
           </Text>
         </Row>
         <Row>
-          <Text>{otp}</Text> 
+          <Text>{verifyCode}</Text> 
         </Row>
         <Row>
           <Text>

@@ -9,19 +9,21 @@ export const authOptions ={
       id: 'credentials',
       name: 'Credentials',
       credentials: {
-        email: { label: 'Email', type: 'text' },
+        identifier: { label: 'Email/Phone Number', type: 'text' },
         password: { label: 'Password', type: 'password' },
       },
   async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
+        if (!credentials?.identifier || !credentials?.password) {
           return null;
         }
-
         await dbConnect();
         try {
-          const user = await UserModel.findOne({
-              email: credentials.email ,
-          })
+          const user = (await UserModel.findOne({
+             $or:[
+              { email: credentials.identifier },
+              { phoneNumber: credentials.identifier }
+             ] 
+          }));
           if (!user) {
             throw new Error('No user found with this email or phone number');
           }
@@ -55,17 +57,17 @@ export const authOptions ={
   callbacks: {
   async jwt({ token, user }) {
       if (user) {
-        token._id = user._id?.toString(); // Convert ObjectId to string
-        token.isVerified = user.isVerified;
+        token._id = user.id; // Convert ObjectId to string
         token.email = user.email;
+        token.isVerified = user.isVerified;
       }
       return token;
     },
     async session({ session, token }) {
       if (token) {
         session.user._id = token._id;
-        session.user.isVerified = token.isVerified;
         session.user.email = token.email;
+        session.user.isVerified = token.isVerified;
       }
       return session;
     },
@@ -74,7 +76,9 @@ export const authOptions ={
     strategy: 'jwt',
   },
   secret: process.env.NEXTAUTH_SECRET,
+
   pages: {
     signIn: '/sign-in',
+    signOut: '/sign-out',
   },
 };

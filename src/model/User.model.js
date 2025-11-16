@@ -3,9 +3,9 @@ import mongoose from "mongoose";
 const UserSchema = new mongoose.Schema({
     email: {
         type: String,
-        required: true,
-        unique: true,
-        lowercase: true,
+        required: [true, 'Email is required'],
+        unique: [true, 'Email must be unique'],
+        match: [/.+\@.+\..+/, 'Please use a valid email address'],
     },
     password: {
         type: String,
@@ -15,7 +15,7 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
-    birthdate: {
+    birthDate: {
         type: Date,
         required: true,
     },
@@ -31,6 +31,17 @@ const UserSchema = new mongoose.Schema({
     relativeContact: {
         type: String,
     },
+    height: {
+        type: Number, // in centimeters
+    },
+    weight: {
+        type: Number, // in kilograms   
+    },
+    activityLevel: {
+        type: String,
+        enum: ['sedentary', 'light', 'moderate', 'high'],
+    },
+    medicalConditions: [{ type: String }],
     verifyCode: {
         type: String,
         required: [true, 'Verify Code is required'],

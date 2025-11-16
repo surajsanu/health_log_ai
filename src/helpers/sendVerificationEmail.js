@@ -14,7 +14,7 @@ export async function sendVerificationEmail(
     }
 
     // Render the component to a React element by calling it (file is .ts so JSX isn't allowed here).
-    const reactElement = VerificationEmail({ name, otp: verifyCode });
+    const reactElement = VerificationEmail({ name, verifyCode });
 
      const { data, error }  = await resend.emails.send({
       from:  'HealthLogAI <onboarding@resend.dev>',

@@ -4,10 +4,11 @@ import bcrypt from 'bcryptjs';
 import { sendVerificationEmail } from '@/helpers/sendVerificationEmail';
 
 export async function POST(request){
+  console.log("Sign-Up API called");
   await dbConnect();
 
   try {
-    const { email, password,name, birthdate, gender, phoneNumber} = await request.json();
+    const {email,name, phoneNumber, birthDate, gender, password} = await request.json();
 
     const existingUserByEmail = await UserModel.findOne({ email });
     const verifyCode = Math.floor(100000 + Math.random() * 900000).toString();
@@ -35,11 +36,11 @@ export async function POST(request){
 
       const newUser = new UserModel({
         email,
-        password: hashedPassword,
         name,
-        birthdate,
-        gender,
         phoneNumber,
+        birthDate,
+        gender,
+        password: hashedPassword,
         verifyCode,
         verifyCodeExpiry: expiryDate,
         isVerified: false,

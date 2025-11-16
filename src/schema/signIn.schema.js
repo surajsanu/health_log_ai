@@ -1,30 +1,7 @@
 import {z} from "zod";
+import {phoneSchema} from "./signUp.schema.js";
 
 const emailSchema = z.email();
-
-const phoneSchema = z
-  .string()
-  .trim()
-  .transform((val) => {
-      // Remove spaces, hyphens, parentheses, +91 prefix, and leading zero
-      let normalized = val.replace(/[\s\-()]/g, "");
-
-      // Remove +91 if present
-      if (normalized.startsWith("+91")) {
-        normalized = normalized.slice(3);
-      }
-
-      // Remove leading zero
-      if (normalized.startsWith("0")) {
-        normalized = normalized.slice(1);
-      }
-
-      return normalized;
-    })
-    .refine(
-      (num) => /^[6-9]\d{9}$/.test(num),
-      "Invalid Indian phone number"
-    );
 
 
 export const SignInSchema =z.object({
